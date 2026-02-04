@@ -7,6 +7,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  request.setHeader('Access-Control-Allow-Origin', '*') // or specific domain
+  request.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS')
   try {
     const { feeling } = await request.json();
     if (!feeling || typeof feeling !== "string") {
