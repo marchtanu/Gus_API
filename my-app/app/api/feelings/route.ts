@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { addFeeling, getFeelings, removeFeeling, removeFeeling } from "@/lib/db";
+import { addFeeling, getFeelings, removeFeeling } from "@/lib/db";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*", // 🔴 change to specific domain if using cookies
