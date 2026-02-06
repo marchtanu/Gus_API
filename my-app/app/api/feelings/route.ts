@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { addFeeling, getFeelings } from "@/lib/db";
+import { addFeeling, getFeelings, removeFeeling, removeFeeling } from "@/lib/db";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*", // 🔴 change to specific domain if using cookies
@@ -43,6 +43,23 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: "Failed to add feeling" },
       { status: 500, headers: corsHeaders }
+    );
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    const { feeling, me } = await request.json();
+    if (!me || me !== "March") return NextResponse.json({ error: "Hell nah bro" }, { status: 401 });
+    if (!feeling || typeof feeling !== "string") {
+      return NextResponse.json({ error: "Invalid feeling" }, { status: 400 });
+    }
+    const updatedFeelings = removeFeeling(feeling);
+    return NextResponse.json({ feelings: updatedFeelings }, { status: 200 });
+  } catch (error) {
+    return NextResponse.json(
+      { error: "Failed to remove feeling" },
+      { status: 500 },
     );
   }
 }

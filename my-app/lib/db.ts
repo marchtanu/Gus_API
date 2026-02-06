@@ -52,3 +52,10 @@ export function getFeelings() {
   const db = readDB();
   return db.feelings;
 }
+
+export function removeFeeling(feeling: string) {
+  const db = readDB();
+  db.feelings = db.feelings.filter(f => f !== feeling);
+  writeDB(db);
+  return db.feelings;
+}
