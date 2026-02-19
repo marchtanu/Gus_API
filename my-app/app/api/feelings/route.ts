@@ -49,11 +49,8 @@ export async function POST(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
-    const { feeling, me } = await request.json();
+    const { me } = await request.json();
     if (!me || me !== "March") return NextResponse.json({ error: "Hell nah bro" }, { status: 401 });
-    if (!feeling || typeof feeling !== "string") {
-      return NextResponse.json({ error: "Invalid feeling" }, { status: 400 });
-    }
     const updatedFeelings = removeFeeling(feeling);
     return NextResponse.json({ feelings: updatedFeelings }, { status: 200 });
   } catch (error) {
